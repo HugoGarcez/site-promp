@@ -27,3 +27,7 @@ pnpm-debug.log*
 .nodeterm
 logs/
 
+
+# iCloud: deps fora da sincronização
+node_modules.nosync
+node_modules_old.nosync

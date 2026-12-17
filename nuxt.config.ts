@@ -4,6 +4,13 @@ import { defineNuxtConfig } from 'nuxt/config'
 export default defineNuxtConfig({
   compatibilityDate: '2024-04-03',
   devtools: { enabled: true },
+  // Dependências ficam em node_modules.nosync (fora do iCloud): não observar
+  ignore: ['**/*.nosync/**'],
+  vite: {
+    server: {
+      watch: { ignored: ['**/*.nosync/**'] }
+    }
+  },
   app: {
     head: {
       htmlAttrs: {
