@@ -73,7 +73,7 @@ function wrapText(text, maxChars = 28) {
   return lines;
 }
 
-async function generateCoverImage({ slug, title, badge, color1, color2 }) {
+export async function generateCoverImage({ slug, title, badge, color1, color2 }) {
   const safeBadge = escapeXml(badge || 'INTELIGÊNCIA ARTIFICIAL B2B');
   const titleLines = wrapText(title, 28);
   const startY = titleLines.length === 1 ? 300 : (titleLines.length === 2 ? 270 : 230);

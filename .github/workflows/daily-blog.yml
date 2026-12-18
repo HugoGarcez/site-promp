@@ -1,9 +1,6 @@
 name: Daily Blog Generator & WhatsApp Notification
 
 on:
-  schedule:
-    # Roda todos os dias às 12:00 UTC (09:00 BRT)
-    - cron: '0 12 * * *'
   workflow_dispatch: # Permite disparar manualmente pelo painel do GitHub
 
 jobs:

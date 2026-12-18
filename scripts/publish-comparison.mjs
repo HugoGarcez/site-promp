@@ -1,0 +1,44 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'front-matter';
+import { generateCoverImage } from './daily-blog-pipeline.mjs';
+
+const blogDir = path.resolve('content/blog');
+const queueDir = path.resolve('scripts/comparisons');
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+const queue = fs.readdirSync(queueDir).filter(file => file.endsWith('.md')).sort()
+  .map(file => matter(fs.readFileSync(path.join(queueDir, file), 'utf8')));
+
+for (const { attributes, body } of queue) {
+  if (!/^promp-vs-[a-z0-9-]+$/.test(attributes.slug) || !attributes.title || body.trim().split(/\s+/).length < 1500) {
+    throw new Error(`Artigo inválido: ${attributes.slug}`);
+  }
+}
+
+const published = queue.filter(({ attributes }) => fs.existsSync(path.join(blogDir, `${attributes.slug}.md`)));
+const publishedToday = published.some(({ attributes }) => {
+  const article = matter(fs.readFileSync(path.join(blogDir, `${attributes.slug}.md`), 'utf8'));
+  return article.attributes.date === today;
+});
+const next = queue.find(({ attributes }) => !fs.existsSync(path.join(blogDir, `${attributes.slug}.md`)));
+
+if (publishedToday || !next) {
+  console.log(publishedToday ? 'Comparativo já publicado hoje.' : 'Série de comparativos concluída.');
+} else {
+  const { attributes, body } = next;
+  const coverImage = await generateCoverImage(attributes);
+  const { badge, color1, color2, ...metadata } = attributes;
+  const frontmatter = {
+    ...metadata,
+    date: today,
+    author: 'Equipe Promp',
+    authorRole: 'Especialistas em atendimento e automação comercial',
+    authorAvatar: '/images/3d-icon-ia-promp.svg',
+    coverImage,
+    coverAlt: attributes.title,
+    featured: false
+  };
+  const yaml = Object.entries(frontmatter).map(([key, value]) => `${key}: ${JSON.stringify(value)}`).join('\n');
+  fs.writeFileSync(path.join(blogDir, `${attributes.slug}.md`), `---\n${yaml}\n---\n\n${body.trim()}\n`, { flag: 'wx' });
+  console.log(`Publicado: ${attributes.title}`);
+}

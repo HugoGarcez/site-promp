@@ -15,6 +15,9 @@ cd "${PROJECT_DIR}"
 # Garante PATH com Node.js e npm
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
 
+# Sincroniza a fila editorial e preserva commits locais ainda não enviados.
+git pull --rebase origin master >> "${LOG_FILE}" 2>&1
+
 # Executa o pipeline diário
 if npm run blog >> "${LOG_FILE}" 2>&1; then
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] ✅ Pipeline executado com sucesso." >> "${LOG_FILE}"
@@ -25,11 +28,14 @@ if npm run blog >> "${LOG_FILE}" 2>&1; then
     fi
     
     # Tenta comitar e enviar para o repositório git se configurado
-    git add content/blog/ public/images/blog/ 2>/dev/null || true
-    git commit -m "chore(blog): auto-publish daily article [$(date '+%Y-%m-%d')]" 2>/dev/null || true
-    git push origin master 2>/dev/null || true
+    git add content/blog/ public/images/blog/
+    if ! git diff --cached --quiet; then
+        git commit -m "chore(blog): auto-publish daily article [$(date '+%Y-%m-%d')]" >> "${LOG_FILE}" 2>&1
+    fi
+    git push origin master >> "${LOG_FILE}" 2>&1
 else
-    echo "[$(date '+%Y-%m-%d %H:%M:%S')] ⚠️ Aviso durante execução do pipeline de blog." >> "${LOG_FILE}"
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] ⚠️ Falha durante execução do pipeline de blog." >> "${LOG_FILE}"
+    exit 1
 fi
 
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] 🏁 Concluído." >> "${LOG_FILE}"
