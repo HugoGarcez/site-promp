@@ -6,6 +6,8 @@ LOG_DIR="${PROJECT_DIR}/logs"
 LOG_FILE="${LOG_DIR}/blog-cron.log"
 
 mkdir -p "${LOG_DIR}"
+exec 9>"${LOG_DIR}/blog-cron.lock"
+flock -n 9 || exit 0
 
 echo "==================================================" >> "${LOG_FILE}"
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] 🚀 Iniciando execução agendada do Blog Promp..." >> "${LOG_FILE}"
@@ -27,8 +29,12 @@ if npm run blog >> "${LOG_FILE}" 2>&1; then
         cp -r "${PROJECT_DIR}/public/images/"* "${PROJECT_DIR}/.output/public/images/" 2>/dev/null || true
     fi
     
-    # Tenta comitar e enviar para o repositório git se configurado
-    git add content/blog/ public/images/blog/
+    if [ -d "${PROJECT_DIR}/.output/public" ]; then
+        cp "${PROJECT_DIR}/public/sitemap.xml" "${PROJECT_DIR}/.output/public/sitemap.xml"
+    fi
+
+    # Versiona o artigo, a capa e o sitemap.
+    git add content/blog/ public/images/blog/ public/sitemap.xml
     if ! git diff --cached --quiet; then
         git commit -m "chore(blog): auto-publish daily article [$(date '+%Y-%m-%d')]" >> "${LOG_FILE}" 2>&1
     fi

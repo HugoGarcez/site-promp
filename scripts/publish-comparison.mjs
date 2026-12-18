@@ -42,3 +42,23 @@ if (publishedToday || !next) {
   fs.writeFileSync(path.join(blogDir, `${attributes.slug}.md`), `---\n${yaml}\n---\n\n${body.trim()}\n`, { flag: 'wx' });
   console.log(`Publicado: ${attributes.title}`);
 }
+
+// O sitemap estático precisa acompanhar os artigos publicados no servidor sem rebuild.
+const sitemapPath = path.resolve('public/sitemap.xml');
+let sitemap = fs.readFileSync(sitemapPath, 'utf8');
+const entries = [];
+if (!sitemap.includes('<loc>https://promp.com.br/blog</loc>')) {
+  entries.push('  <url><loc>https://promp.com.br/blog</loc></url>');
+}
+for (const { attributes } of queue) {
+  const file = path.join(blogDir, `${attributes.slug}.md`);
+  const url = `https://promp.com.br/blog/${attributes.slug}`;
+  if (fs.existsSync(file) && !sitemap.includes(`<loc>${url}</loc>`)) {
+    const { attributes: article } = matter(fs.readFileSync(file, 'utf8'));
+    entries.push(`  <url><loc>${url}</loc><lastmod>${article.date}</lastmod></url>`);
+  }
+}
+if (entries.length) {
+  sitemap = sitemap.replace('</urlset>', `${entries.join('\n')}\n</urlset>`);
+  fs.writeFileSync(sitemapPath, sitemap);
+}
