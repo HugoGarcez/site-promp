@@ -18,7 +18,11 @@ cd "${PROJECT_DIR}"
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
 
 # Sincroniza a fila editorial e preserva commits locais ainda não enviados.
-git pull --rebase origin master >> "${LOG_FILE}" 2>&1
+if git fetch origin master >> "${LOG_FILE}" 2>&1; then
+    git rebase origin/master >> "${LOG_FILE}" 2>&1
+else
+    echo "GitHub indisponível; usando a fila editorial local." >> "${LOG_FILE}"
+fi
 
 # Executa o pipeline diário
 if npm run blog >> "${LOG_FILE}" 2>&1; then
@@ -36,7 +40,7 @@ if npm run blog >> "${LOG_FILE}" 2>&1; then
     # Versiona o artigo, a capa e o sitemap.
     git add content/blog/ public/images/blog/ public/sitemap.xml
     if ! git diff --cached --quiet; then
-        git commit -m "chore(blog): auto-publish daily article [$(date '+%Y-%m-%d')]" >> "${LOG_FILE}" 2>&1
+        git commit -m "chore(blog): auto-publish daily article [$(date '+%Y-%m-%d')] [skip ci]" >> "${LOG_FILE}" 2>&1
     fi
     git push origin master >> "${LOG_FILE}" 2>&1
 else
