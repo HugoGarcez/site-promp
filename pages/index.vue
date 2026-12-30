@@ -34,6 +34,7 @@ const submitPainFeedback = () => {
   
   if (process.client) {
     window.open(`https://wa.me/5522992371763?text=${text}`, '_blank');
+    window.gtag?.('event', 'clique_whatsapp', { link_text: 'Outra dor' });
   }
   
   setTimeout(() => {
