@@ -153,7 +153,7 @@ export function getAllArticles(includeContent = false): Article[] {
 
     let coverImage = attributes.coverImage || ""
     if (coverImage && !coverImage.includes("?")) {
-      coverImage = `${coverImage}?v=3`
+      coverImage = `${coverImage}?v=4`
     }
 
     articles.push({
