@@ -769,7 +769,7 @@ useSeoMeta({
           </a>
           <a :href="signupLink"
             class="inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-white border-2 border-white/30 rounded-2xl hover:bg-white/10 transition-all w-full sm:w-auto">
-            Testar Grátis por 7 Dias
+            Testar Grátis por 15 Dias
           </a>
         </div>
 
