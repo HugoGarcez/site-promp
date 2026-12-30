@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'front-matter';
-import { generateCoverImage } from './daily-blog-pipeline.mjs';
+import { requireStudioCover } from './daily-blog-pipeline.mjs';
 
 const blogDir = path.resolve('content/blog');
 const queueDir = path.resolve('scripts/comparisons');
@@ -26,7 +26,7 @@ if (publishedToday || !next) {
   console.log(publishedToday ? 'Comparativo já publicado hoje.' : 'Série de comparativos concluída.');
 } else {
   const { attributes, body } = next;
-  const coverImage = await generateCoverImage(attributes);
+  const coverImage = await requireStudioCover(attributes.slug);
   const { badge, color1, color2, ...metadata } = attributes;
   const frontmatter = {
     ...metadata,
