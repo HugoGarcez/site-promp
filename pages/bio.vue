@@ -19,6 +19,19 @@ useHead({
   style: [{ innerHTML: '#channel-chat-widget, #channel-chat-container { display: none !important; }' }],
 })
 
+const NuxtLink = resolveComponent('NuxtLink')
+
+// Últimos posts do blog: guarda só o que o carrossel usa, para não pesar a página
+const { data: posts } = await useFetch('/api/blog', {
+  transform: (res: any) => res.articles.slice(0, 6).map((a: any) => ({
+    slug: a.slug,
+    title: a.title,
+    date: a.date.split('-').reverse().join('/'),
+    coverImage: a.coverImage,
+  })),
+})
+const blogOpen = ref(false)
+
 const links = [
   {
     title: 'Conheça a Promp',
@@ -36,6 +49,7 @@ const links = [
     title: 'Blog da Promp',
     subtitle: 'Vendas e atendimento com IA',
     href: '/blog',
+    accordion: true, // não navega: abre o carrossel de posts logo abaixo
     icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
   },
   {
@@ -71,19 +85,47 @@ const whatsappLink = 'https://wa.me/5522992371763?text=Ol%C3%A1%2C%20vim%20pelo%
           </span>
         </a>
 
-        <NuxtLink v-for="link in links" :key="link.href" :to="link.href"
-          class="flex items-center gap-4 rounded-2xl bg-white p-4 text-secondary hover:bg-slate-100 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-orange-100 text-primary">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="link.icon" />
+        <div v-for="link in links" :key="link.href">
+          <component :is="link.accordion ? 'button' : NuxtLink"
+            v-bind="link.accordion ? { type: 'button', 'aria-expanded': blogOpen, 'aria-controls': 'bio-posts' } : { to: link.href }"
+            class="flex w-full text-left items-center gap-4 rounded-2xl bg-white p-4 text-secondary hover:bg-slate-100 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              @click="link.accordion && (blogOpen = !blogOpen)">
+            <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-orange-100 text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="link.icon" />
+              </svg>
+            </span>
+            <span>
+              <span class="block font-bold">{{ link.title }}</span>
+              <span class="block text-sm text-slate-600">{{ link.subtitle }}</span>
+            </span>
+            <svg v-if="link.accordion" xmlns="http://www.w3.org/2000/svg"
+              class="ml-auto h-5 w-5 flex-shrink-0 text-slate-500 transition-transform" :class="{ 'rotate-180': blogOpen }"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
-          </span>
-          <span>
-            <span class="block font-bold">{{ link.title }}</span>
-            <span class="block text-sm text-slate-600">{{ link.subtitle }}</span>
-          </span>
-        </NuxtLink>
+          </component>
+
+          <div v-if="link.accordion" v-show="blogOpen" id="bio-posts" class="pt-3">
+            <ul class="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-3">
+              <li v-for="post in posts" :key="post.slug" class="w-60 flex-shrink-0 snap-start">
+                <NuxtLink :to="'/blog/' + post.slug"
+                  class="block h-full overflow-hidden rounded-2xl bg-white text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary">
+                  <img :src="post.coverImage" alt="" loading="lazy" class="aspect-video w-full object-cover" />
+                  <span class="block p-3">
+                    <span class="block text-xs text-slate-600">{{ post.date }}</span>
+                    <span class="mt-1 block text-sm font-bold leading-snug line-clamp-3">{{ post.title }}</span>
+                  </span>
+                </NuxtLink>
+              </li>
+            </ul>
+            <NuxtLink :to="link.href"
+              class="block rounded-2xl border border-white/40 p-3 text-center font-bold hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Veja mais
+            </NuxtLink>
+          </div>
+        </div>
       </nav>
 
       <section class="mt-8 text-center">
