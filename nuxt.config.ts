@@ -43,6 +43,14 @@ export default defineNuxtConfig({
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap' }
       ],
       script: [
+        // Google Analytics 4 (eventos de conversão em plugins/analytics.client.ts)
+        {
+          src: 'https://www.googletagmanager.com/gtag/js?id=G-T1CVFGDWDC',
+          async: true
+        },
+        {
+          innerHTML: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T1CVFGDWDC');"
+        },
         {
           src: '/webchat-widget-v5-9259a5fb-c89d-4740-bf8b-9c066d56fc95.js',
           defer: true
