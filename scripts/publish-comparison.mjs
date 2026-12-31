@@ -24,10 +24,12 @@ const next = queue.find(({ attributes }) => !fs.existsSync(path.join(blogDir, `$
 
 if (publishedToday || !next) {
   console.log(publishedToday ? 'Comparativo já publicado hoje.' : 'Série de comparativos concluída.');
+} else if (next.attributes.publishFrom > today) {
+  console.log(`Próximo comparativo (${next.attributes.slug}) agendado para ${next.attributes.publishFrom}.`);
 } else {
   const { attributes, body } = next;
   const coverImage = await requireStudioCover(attributes.slug);
-  const { badge, color1, color2, ...metadata } = attributes;
+  const { badge, color1, color2, publishFrom, ...metadata } = attributes;
   const frontmatter = {
     ...metadata,
     date: today,
