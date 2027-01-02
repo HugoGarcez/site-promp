@@ -9,21 +9,21 @@ color1: "#E84624"
 color2: "#0E1F4A"
 tags: ["Bitrix24", "Promp", "Comparativo", "IA", "Atendimento", "Vendas"]
 seoKeywords: ["promp vs bitrix24", "bitrix24 preço", "alternativa bitrix24", "plataforma de atendimento com ia"]
-faq: [{"question": "Qual vale mais a pena, Promp ou Bitrix24?", "answer": "Recomendamos a Promp para empresas que têm no atendimento e na venda por conversa a sua prioridade e querem agentes de IA desde o primeiro plano. A decisão final depende do volume, das integrações e do custo de consumo."}, {"question": "Quanto custa o Bitrix24?", "answer": "Basic US$ 69 (5 usuários), Standard US$ 144 (50) e Professional US$ 289 (100) por mês. No anual, US$ 49, US$ 99 e US$ 199. Há plano gratuito e versões Vibe+, com mais recursos de IA, de US$ 89 a US$ 399 no mensal."}, {"question": "O que a Promp tem que o Bitrix24 não tem?", "answer": "Agentes de IA desde o Starter: A Promp inclui agentes de IA nos três planos. No Bitrix24, a página de preços lista agentes de automação com IA apenas no Professional Vibe+. Marketplaces no atendimento: A Promp atende Mercado Livre desde o Starter e Shopee, Shein, Magalu e OLX a partir do Advance. O Bitrix24 depende de aplicativo de terceiros para o Mercado Livre."}, {"question": "A IA está incluída no preço da Promp?", "answer": "Os agentes de IA estão disponíveis nos três planos. O processamento utiliza saldo recarregável, que deve ser estimado conforme uso."}]
+faq: [{"question": "Qual vale mais a pena, Promp ou Bitrix24?", "answer": "Recomendamos a Promp para empresas que têm no atendimento e na venda por conversa a sua prioridade e querem agentes de IA desde o primeiro plano. A decisão final depende do volume, das integrações e do custo de consumo."}, {"question": "Quanto custa o Bitrix24?", "answer": "Basic R$ 399 (5 usuários), Standard R$ 799 (50) e Professional R$ 1.599 (100) por mês. No anual, R$ 279, R$ 559 e R$ 1.119. Há plano gratuito e versões Vibe+, com mais recursos de IA, de R$ 549 a R$ 2.199 no mensal."}, {"question": "O que a Promp tem que o Bitrix24 não tem?", "answer": "Agentes de IA desde o Starter: A Promp inclui agentes de IA nos três planos. No Bitrix24, a página de preços lista agentes de automação com IA apenas no Professional Vibe+. Marketplaces no atendimento: A Promp atende Mercado Livre desde o Starter e Shopee, Shein, Magalu e OLX a partir do Advance. O Bitrix24 depende de aplicativo de terceiros para o Mercado Livre."}, {"question": "A IA está incluída no preço da Promp?", "answer": "Os agentes de IA estão disponíveis nos três planos. O processamento utiliza saldo recarregável, que deve ser estimado conforme uso."}]
 readingTime: "10 min"
 ---
 
 **Promp vs Bitrix24: qual vale a pena?** Para empresas que têm como prioridade projetos, tarefas, comunicação interna e CRM em um só lugar, a escolha deve passar pelo orçamento completo, pela capacidade de automatizar e pelo trabalho que a equipe precisa realizar todos os dias. Nossa recomendação é a Promp para empresas que têm no atendimento e na venda por conversa a sua prioridade e querem agentes de IA desde o primeiro plano. O Bitrix24 tem diferenciais próprios, e mostramos também em que casos vale escolher essa opção.
 
-Este comparativo é elaborado pela equipe da Promp com base nas páginas oficiais consultadas em 30 e 31 de dezembro de 2026. Consideramos valores públicos, sem teste independente das plataformas. Os exemplos de uso são hipotéticos e os preços podem mudar. As comparações de assinatura excluem tarifas de mensagens e custos de consumo que dependem da operação.
+Este comparativo é elaborado pela equipe da Promp com base nas páginas oficiais consultadas em 2 de janeiro de 2027. Consideramos valores públicos, sem teste independente das plataformas. Os exemplos de uso são hipotéticos e os preços podem mudar. As comparações de assinatura excluem tarifas de mensagens e custos de consumo que dependem da operação.
 
 ## Promp vs Bitrix24: resumo dos recursos
 
 | Critério | Promp | Bitrix24 |
 | --- | --- | --- |
-| Investimento inicial | Starter R$ 597/mês | Basic US$ 69 (5 usuários), Standard US$ 144 (50) e Professional US$ 289 (100) por mês. No anual, US$ 49, US$ 99 e US$ 199. Há plano gratuito e versões Vibe+, com mais recursos de IA, de US$ 89 a US$ 399 no mensal. |
-| Modelo de contratação | Pacotes de 5, 20 ou 100 usuários, em reais | Pacote por empresa, em dólar |
-| Inteligência artificial | Agentes nos três planos; saldo recarregável para consumo | IA no CRM e nas tarefas a partir do Standard; agentes de automação com IA no Professional Vibe+, de US$ 399 por mês |
+| Investimento inicial | Starter R$ 597/mês | Basic R$ 399 (5 usuários), Standard R$ 799 (50) e Professional R$ 1.599 (100) por mês. No anual, R$ 279, R$ 559 e R$ 1.119. Há plano gratuito e versões Vibe+, com mais recursos de IA, de R$ 549 a R$ 2.199 no mensal. |
+| Modelo de contratação | Pacotes de 5, 20 ou 100 usuários, em reais | Pacote por empresa, em reais |
+| Inteligência artificial | Agentes nos três planos; saldo recarregável para consumo | IA no CRM e nas tarefas a partir do Standard; agentes de automação com IA no Professional Vibe+, de R$ 2.199 por mês |
 | Marketplaces | Mercado Livre em todos os planos; Shopee, Shein, Magalu e OLX a partir do Advance ou por R$ 97/mês cada no Starter | Não aparecem entre os canais abertos; há aplicativo de terceiros para o Mercado Livre |
 | Diferencial | Funil, atendimento multicanal, marketplaces e automação no mesmo ambiente | CRM, tarefas, projetos, RH, documentos, videochamadas e telefonia na mesma assinatura |
 
@@ -39,9 +39,9 @@ Essa lista considera o que cada empresa publica no próprio site. Se um recurso 
 
 ## Quanto custa o Bitrix24?
 
-Basic US$ 69 (5 usuários), Standard US$ 144 (50) e Professional US$ 289 (100) por mês. No anual, US$ 49, US$ 99 e US$ 199. Há plano gratuito e versões Vibe+, com mais recursos de IA, de US$ 89 a US$ 399 no mensal.
+Basic R$ 399 (5 usuários), Standard R$ 799 (50) e Professional R$ 1.599 (100) por mês. No anual, R$ 279, R$ 559 e R$ 1.119. Há plano gratuito e versões Vibe+, com mais recursos de IA, de R$ 549 a R$ 2.199 no mensal.
 
-O Bitrix24 também cobra por pacote, como a Promp, e o preço por pessoa é competitivo. A diferença está no foco. Boa parte da assinatura paga recursos de gestão interna, como projetos, RH e documentos. A quantidade de canais de atendimento varia por plano, então confirme quantos números e redes cabem no pacote escolhido. Consulte as [condições oficiais do Bitrix24](https://www.bitrix24.com/prices/) antes de fechar a contratação.
+O Bitrix24 também cobra por pacote, como a Promp, e o preço por pessoa é competitivo. A diferença está no foco. Boa parte da assinatura paga recursos de gestão interna, como projetos, RH e documentos. A quantidade de canais de atendimento varia por plano, então confirme quantos números e redes cabem no pacote escolhido. Consulte as [condições oficiais do Bitrix24](https://www.bitrix24.com.br/prices/) antes de fechar a contratação.
 
 ## Quanto custa a Promp?
 
@@ -65,11 +65,11 @@ A escolha depende da capacidade necessária. Uma empresa de seis pessoas com pou
 
 | Tamanho de referência | Promp | Bitrix24 |
 | --- | --- | --- |
-| 5 pessoas | R$ 597 | US$ 69 no Basic |
-| 20 pessoas | R$ 1.897 | US$ 144 no Standard |
-| 100 pessoas | R$ 2.497 | US$ 289 no Professional |
+| 5 pessoas | R$ 597 | R$ 399 no Basic |
+| 20 pessoas | R$ 1.897 | R$ 799 no Standard |
+| 100 pessoas | R$ 2.497 | R$ 1.599 no Professional |
 
-Na mensalidade, o Bitrix24 tende a sair mais barato nos três tamanhos de time, mesmo depois da conversão. Se a prioridade é o menor preço para muitos usuários, isso conta a favor dele. Se o objetivo é ter agentes de IA atendendo clientes, compare com o Professional Vibe+, de US$ 399 por mês, e some câmbio, impostos e o trabalho de implantação.
+Na mensalidade, o Bitrix24 sai mais barato nos três tamanhos de time. Se a prioridade é o menor preço para muitos usuários, isso conta a favor dele. Se o objetivo é ter agentes de IA atendendo clientes, compare com o Professional Vibe+, de R$ 2.199 por mês para até cem usuários, e some o trabalho de implantação. Nesse critério, a Promp começa em R$ 597, com cinco usuários.
 
 ## Inteligência artificial: o que você recebe pelo investimento?
 
@@ -122,8 +122,8 @@ O Bitrix24 mantém pontos fortes que podem beneficiar determinados perfis. O mel
 ## Fontes consultadas
 
 - [Promp — planos e funcionalidades](/#precos).
-- [Bitrix24 — preços oficiais](https://www.bitrix24.com/prices/).
-- [Bitrix24 — comparativo de planos e canais](https://www.bitrix24.com/prices/compare_cloud_plans.php).
+- [Bitrix24 — preços oficiais](https://www.bitrix24.com.br/prices/).
+- [Bitrix24 — comparativo de planos e canais](https://www.bitrix24.com.br/prices/compare_cloud_plans.php).
 - [Bitrix24 — aplicativo de terceiros para o Mercado Livre](https://www.bitrix24.com/apps/app/albato.mercado_libre/).
 
 Preços consultados em 30 e 31/12/2026; confirme as condições comerciais e eventuais alterações antes de contratar.
